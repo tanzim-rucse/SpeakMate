@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "SpeakMate",
+    "slug": "speakmate",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.speakmate.app",
+      "permissions": [
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "79256089-7825-492a-a4b6-7ca4ea45df92"
+      }
+    }
+  }
+}
