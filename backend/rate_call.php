@@ -18,4 +18,10 @@ if ($score < 1 || $score > 5) {
 $stmt = $pdo->prepare("INSERT INTO ratings (call_id, rater_id, rated_user_id, score, tags) VALUES (?, ?, ?, ?, ?)");
 $stmt->execute([$callId, $raterId, $ratedId, $score, $tags]);
 
+
+
+
+
+
+
 respond(["success" => true]);

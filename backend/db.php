@@ -7,17 +7,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit(0);
 }
 
-$host = "127.0.0.1";
-$db_name = "speakmate";
-$username = "root";
-$password = "root"; // <-- তোমার MySQL Workbench-এর পাসওয়ার্ড বসাও
+$host = getenv("DB_HOST") ?: "127.0.0.1";
+$port = getenv("DB_PORT") ?: "3306";
+$db_name = getenv("DB_NAME") ?: "speakmate";
+$username = getenv("DB_USER") ?: "root";
+$password = getenv("DB_PASS") !== false ? getenv("DB_PASS") : "root";
 
-define("AGORA_APP_ID", "6f9b2d8ed60d46ba89afe81c37cc9150");
-define("AGORA_APP_CERT", "15b3f92bb777468cac78cf6dde7764d5");
+define("AGORA_APP_ID", getenv("AGORA_APP_ID") ?: "6f9b2d8ed60d46ba89afe81c37cc9150");
+define("AGORA_APP_CERT", getenv("AGORA_APP_CERT") ?: "15b3f92bb777468cac78cf6dde7764d5");
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8mb4", $username, $password);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $options = [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION];
+    if ($host !== "127.0.0.1" && $host !== "localhost") {
+        $options[PDO::MYSQL_ATTR_SSL_CA] = "/etc/ssl/certs/ca-certificates.crt";
+        $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+    }
+    $pdo = new PDO("mysql:host=$host;port=$port;dbname=$db_name;charset=utf8mb4", $username, $password, $options);
 } catch (PDOException $e) {
     http_response_code(500);
     echo json_encode(["error" => "DB connection failed: " . $e->getMessage()]);
