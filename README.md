@@ -3,6 +3,10 @@
 **Practice English Speaking with Real People** — a peer-to-peer English speaking & IELTS practice mobile app built with React Native (Expo), PHP REST API, MySQL (TiDB Cloud), and Agora Voice SDK.
 
 ---
+**Download APK:**
+https://expo.dev/artifacts/eas/n4HIM58-5dwyeRJxYHuPH_0Up8daVaasDFxKKGcE8wY.apk
+
+
 
 ## Problem Statement
 
