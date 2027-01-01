@@ -1,4 +1,4 @@
-export const API_BASE = 'http://192.168.0.195:8000';
+export const API_BASE = 'https://speakmate-api.onrender.com';
 export const AGORA_APP_ID = '6f9b2d8ed60d46ba89afe81c37cc9150';
 
 export type User = {

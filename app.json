@@ -32,7 +32,9 @@
           "resizeMode": "contain",
           "backgroundColor": "#F8FAFC"
         }
-      ]
+      ],
+      "expo-asset",
+      "expo-router"
     ]
   }
 }
