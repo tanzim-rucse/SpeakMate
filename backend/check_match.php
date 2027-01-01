@@ -17,16 +17,17 @@ if ($row["status"] === "matched") {
     $call = $cStmt->fetch(PDO::FETCH_ASSOC);
 
     $partnerId = ($call["user_a_id"] == $userId) ? $call["user_b_id"] : $call["user_a_id"];
-    $uStmt = $pdo->prepare("SELECT name FROM users WHERE id = ?");
+    $uStmt = $pdo->prepare("SELECT name, avatar_url FROM users WHERE id = ?");
     $uStmt->execute([$partnerId]);
-    $pName = $uStmt->fetchColumn() ?: "Partner";
+    $pUser = $uStmt->fetch(PDO::FETCH_ASSOC);
 
     respond([
         "status" => "matched",
         "room_id" => $roomId,
         "call_id" => (int)$call["id"],
         "partner_id" => (int)$partnerId,
-        "partner_name" => $pName,
+        "partner_name" => $pUser["name"] ?? "Partner",
+        "partner_avatar" => $pUser["avatar_url"] ?? "",
         "agora_token" => make_agora_token($roomId)
     ]);
 }

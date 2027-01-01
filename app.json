@@ -16,6 +16,9 @@
       "eas": {
         "projectId": "79256089-7825-492a-a4b6-7ca4ea45df92"
       }
-    }
+    },
+    "plugins": [
+      "expo-audio"
+    ]
   }
 }

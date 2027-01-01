@@ -14,7 +14,7 @@ $pdo->prepare("DELETE FROM match_queue WHERE user_id = ?")->execute([$userId]);
 
 // Look for compatible waiting partner (same level, mutual gender preference, not blocked)
 $sql = "
-  SELECT mq.*, u.name AS partner_name
+  SELECT mq.*, u.name AS partner_name, u.avatar_url AS partner_avatar
   FROM match_queue mq
   JOIN users u ON u.id = mq.user_id
   WHERE mq.user_id != ?
@@ -54,6 +54,7 @@ if ($partner) {
         "call_id" => $callId,
         "partner_id" => (int)$partner["user_id"],
         "partner_name" => $partner["partner_name"],
+        "partner_avatar" => $partner["partner_avatar"] ?? "",
         "agora_token" => make_agora_token($roomId)
     ]);
 } else {

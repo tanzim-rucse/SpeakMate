@@ -8,6 +8,7 @@ export type User = {
     level: 'beginner' | 'intermediate' | 'ielts';
     gender: 'male' | 'female' | 'other';
     gender_pref: 'anyone' | 'male' | 'female';
+    avatar_url?: string | null;
 };
 
 let currentUser: User | null = null;
@@ -33,4 +34,18 @@ export const CUE_CARDS = [
         topic: 'Describe your favorite place to study or relax',
         prompts: ['Where it is located', 'What it looks like', 'Why you like spending time there'],
     },
+];
+
+
+
+
+export const VOCABULARY = [
+    { word: 'Articulate', meaning: 'Able to express ideas clearly', example: 'She gave an articulate answer.' },
+    { word: 'Elaborate', meaning: 'To explain in more detail', example: 'Could you elaborate on that point?' },
+    { word: 'Perspective', meaning: 'A particular way of viewing things', example: 'From my perspective, it is useful.' },
+    { word: 'Significant', meaning: 'Important or large enough to notice', example: 'It had a significant impact on me.' },
+    { word: 'Consequently', meaning: 'As a result', example: 'I missed the bus; consequently, I was late.' },
+    { word: 'Nevertheless', meaning: 'In spite of that', example: 'It was hard; nevertheless, I finished it.' },
+    { word: 'Enthusiastic', meaning: 'Showing great excitement', example: 'He is enthusiastic about football.' },
+    { word: 'Overwhelming', meaning: 'Very great or strong', example: 'The response was overwhelming.' },
 ];

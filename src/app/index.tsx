@@ -1,16 +1,8 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { API_BASE, setUser } from '../config';
+import { Button, C, LEVEL_LABEL, PREF_LABEL, Pill, S } from '../ui';
 
 export default function AuthScreen() {
   const router = useRouter();
@@ -26,7 +18,7 @@ export default function AuthScreen() {
 
   const handleSubmit = async () => {
     if (!email.trim() || !password || (isRegister && !name.trim())) {
-      Alert.alert('Missing Info', 'Please fill in all required fields.');
+      Alert.alert('Missing info', 'Please fill in all required fields.');
       return;
     }
     setLoading(true);
@@ -48,40 +40,57 @@ export default function AuthScreen() {
       }
       setUser(data.user);
       router.replace('/home');
-    } catch (e: any) {
-      Alert.alert('Connection Error', `Cannot reach ${API_BASE}. Check Wi-Fi & PHP server.`);
+    } catch {
+      Alert.alert('Connection error', `Cannot reach ${API_BASE}. Check Wi-Fi and the PHP server.`);
     } finally {
       setLoading(false);
     }
   };
 
-  const Chip = ({ label, active, onPress }: any) => (
-    <TouchableOpacity onPress={onPress} style={[styles.chip, active && styles.chipActive]}>
-      <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
-    </TouchableOpacity>
-  );
-
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.logo}>SpeakMate</Text>
-      <Text style={styles.subtitle}>Practice English Speaking with Real People</Text>
+    <ScrollView style={S.screen} contentContainerStyle={[S.content, { flexGrow: 1, justifyContent: 'center' }]}>
+      <View
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: 12,
+          backgroundColor: C.primary,
+          alignItems: 'center',
+          justifyContent: 'center',
+          alignSelf: 'center',
+          marginBottom: 12,
+        }}
+      >
+        <Text style={{ color: '#fff', fontSize: 22, fontWeight: '700' }}>S</Text>
+      </View>
+      <Text style={[S.h1, { textAlign: 'center' }]}>SpeakMate</Text>
+      <Text style={[S.sub, { textAlign: 'center', marginBottom: 20 }]}>
+        Practice English speaking with real people
+      </Text>
 
-      <View style={styles.card}>
-        <Text style={styles.heading}>{isRegister ? 'Create Account' : 'Welcome Back'}</Text>
+      <View style={S.card}>
+        <Text style={S.h2}>{isRegister ? 'Create account' : 'Sign in'}</Text>
 
         {isRegister && (
-          <TextInput style={styles.input} placeholder="Full Name" value={name} onChangeText={setName} />
+          <>
+            <Text style={[S.label, { marginTop: 0 }]}>Full name</Text>
+            <TextInput style={S.input} placeholder="Your name" value={name} onChangeText={setName} />
+          </>
         )}
+
+        <Text style={[S.label, !isRegister && { marginTop: 0 }]}>Email</Text>
         <TextInput
-          style={styles.input}
-          placeholder="Email"
+          style={S.input}
+          placeholder="you@example.com"
           autoCapitalize="none"
           keyboardType="email-address"
           value={email}
           onChangeText={setEmail}
         />
+
+        <Text style={S.label}>Password</Text>
         <TextInput
-          style={styles.input}
+          style={S.input}
           placeholder="Password"
           secureTextEntry
           value={password}
@@ -90,69 +99,49 @@ export default function AuthScreen() {
 
         {isRegister && (
           <>
-            <Text style={styles.label}>Speaking Level</Text>
-            <View style={styles.row}>
+            <Text style={S.label}>Proficiency level</Text>
+            <View style={S.pills}>
               {(['beginner', 'intermediate', 'ielts'] as const).map((l) => (
-                <Chip key={l} label={l.toUpperCase()} active={level === l} onPress={() => setLevel(l)} />
+                <Pill key={l} label={LEVEL_LABEL[l]} selected={level === l} onPress={() => setLevel(l)} />
               ))}
             </View>
 
-            <Text style={styles.label}>Your Gender</Text>
-            <View style={styles.row}>
+            <Text style={S.label}>Your gender</Text>
+            <View style={S.pills}>
               {(['male', 'female'] as const).map((g) => (
-                <Chip key={g} label={g.toUpperCase()} active={gender === g} onPress={() => setGender(g)} />
+                <Pill
+                  key={g}
+                  label={g === 'male' ? 'Male' : 'Female'}
+                  selected={gender === g}
+                  onPress={() => setGender(g)}
+                />
               ))}
             </View>
 
-            <Text style={styles.label}>Partner Preference (Safety Filter)</Text>
-            <View style={styles.row}>
+            <Text style={S.label}>Partner preference</Text>
+            <View style={S.pills}>
               {(['anyone', 'male', 'female'] as const).map((p) => (
-                <Chip key={p} label={p.toUpperCase()} active={genderPref === p} onPress={() => setGenderPref(p)} />
+                <Pill key={p} label={PREF_LABEL[p]} selected={genderPref === p} onPress={() => setGenderPref(p)} />
               ))}
             </View>
           </>
         )}
 
-        <TouchableOpacity style={styles.btn} onPress={handleSubmit} disabled={loading}>
-          {loading ? (
-            <ActivityIndicator color="#fff" />
-          ) : (
-            <Text style={styles.btnText}>{isRegister ? 'Sign Up' : 'Login'}</Text>
-          )}
-        </TouchableOpacity>
+        <Button
+          title={isRegister ? 'Create account' : 'Sign in'}
+          onPress={handleSubmit}
+          loading={loading}
+          style={{ marginTop: 18 }}
+        />
 
-        <TouchableOpacity onPress={() => setIsRegister(!isRegister)} style={styles.switchBtn}>
-          <Text style={styles.switchText}>
-            {isRegister ? 'Already have an account? Login' : "Don't have an account? Sign Up"}
+        <TouchableOpacity onPress={() => setIsRegister(!isRegister)} style={{ alignItems: 'center', paddingTop: 14 }}>
+          <Text style={{ color: C.primary, fontWeight: '600', fontSize: 13 }}>
+            {isRegister ? 'Already have an account? Sign in' : "Don't have an account? Create one"}
           </Text>
         </TouchableOpacity>
       </View>
+
+      <Text style={[S.caption, { textAlign: 'center' }]}>In-app audio only. Phone numbers are never shared.</Text>
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flexGrow: 1, justifyContent: 'center', padding: 20, backgroundColor: '#0F172A' },
-  logo: { fontSize: 34, fontWeight: '800', color: '#5EEAD4', textAlign: 'center' },
-  subtitle: { fontSize: 13, color: '#94A3B8', textAlign: 'center', marginBottom: 24 },
-  card: { backgroundColor: '#fff', borderRadius: 16, padding: 20, gap: 12 },
-  heading: { fontSize: 20, fontWeight: '700', color: '#0F172A', marginBottom: 4 },
-  input: {
-    borderWidth: 1,
-    borderColor: '#CBD5E1',
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    fontSize: 15,
-  },
-  label: { fontSize: 12, fontWeight: '700', color: '#475569', marginTop: 4 },
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingVertical: 7, paddingHorizontal: 12, borderRadius: 20, backgroundColor: '#F1F5F9' },
-  chipActive: { backgroundColor: '#2563EB' },
-  chipText: { fontSize: 12, fontWeight: '600', color: '#334155' },
-  chipTextActive: { color: '#fff' },
-  btn: { backgroundColor: '#2563EB', borderRadius: 10, paddingVertical: 14, alignItems: 'center', marginTop: 8 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  switchBtn: { alignItems: 'center', paddingVertical: 8 },
-  switchText: { color: '#2563EB', fontWeight: '600', fontSize: 13 },
-});
